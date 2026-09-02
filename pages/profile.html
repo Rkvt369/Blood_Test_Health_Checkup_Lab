@@ -20,6 +20,11 @@
     .dashboard-header { height: 70px; background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 24px; position: sticky; top: 0; z-index: 990; }
     .dashboard-content { padding: 24px; flex: 1; }
     
+    .sidebar-scrollable {
+      overflow-y: auto;
+      flex: 1;
+      padding-bottom: 20px;
+    }
     .dashboard-nav { list-style: none; padding: 0; margin: 0; overflow-y: auto; flex: 1; }
     .dashboard-nav li { margin-bottom: 4px; padding: 0 16px; }
     .dashboard-nav a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: all 0.2s; }
@@ -45,14 +50,15 @@
     <aside class="dashboard-sidebar" id="dashboard-sidebar">
       <div class="d-flex align-items-center justify-content-between p-4 border-bottom">
         <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none;">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40ZM20 8L12 20C12 24.4183 15.5817 28 20 28C24.4183 28 28 24.4183 28 20L20 8Z" fill="#32d3b4"/>
             </svg>
-            <span style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">VitaCore</span>
+            <span style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">VitaCore</span>
           </a>
         <button class="btn btn-sm d-lg-none border-0 text-muted" id="sidebar-close"><i class="bi bi-x-lg"></i></button>
       </div>
 
+      <div class="sidebar-scrollable">
       <div class="nav-section-title">Main</div>
       <ul class="dashboard-nav">
         <li><a href="dashboard.html"><i class="bi bi-grid-1x2"></i> Overview</a></li>
@@ -69,7 +75,8 @@
         <li><a href="profile.html" class="active"><i class="bi bi-person"></i> My Profile</a></li>
         <li><a href="notifications.html"><i class="bi bi-bell"></i> Notifications</a></li>
       </ul>
-            <div class="mt-auto">
+            </div>
+      <div class="mt-auto">
         <div class="d-flex align-items-center gap-3 px-4 py-3 border-top d-lg-none">
           <button id="theme-toggle-mobile" class="icon-btn text-body theme-toggle-btn border shadow-sm" aria-label="Toggle Theme" style="width:36px;height:36px;">
             <i class="bi bi-moon-stars theme-icon-el" id="theme-icon-mobile"></i>

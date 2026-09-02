@@ -45,7 +45,7 @@
   --transition-slow: 0.5s ease-in-out;
 
   /* Header & Spacing */
-  --header-height: 80px;
+  --header-height: 70px;
 }
 
 /* =========================================
@@ -79,9 +79,16 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Outfit', sans-serif;
   color: inherit;
-  font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1rem;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+}
+
+h4, h5, h6 {
+  font-weight: 500;
 }
 
 a {
@@ -118,6 +125,7 @@ img {
 .bg-primary { background-color: var(--primary-color) !important; }
 .bg-primary-light { background-color: var(--primary-light) !important; }
 .bg-secondary { background-color: var(--secondary-color) !important; }
+.bg-secondary-light { background-color: var(--secondary-light) !important; }
 .bg-surface { background-color: var(--bg-surface) !important; }
 
 .section-padding {
@@ -234,13 +242,16 @@ img {
 }
 .site-header.scrolled {
   box-shadow: var(--shadow-md);
-  height: 70px;
+  height: 60px;
+}
+.site-header .row {
+  flex-wrap: nowrap !important;
 }
 
 .navbar-brand-wrapper {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .navbar-brand-wrapper img {
   height: 40px;
@@ -249,19 +260,35 @@ img {
 .navbar-brand-wrapper span {
   font-family: 'Outfit', sans-serif;
   font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--primary-color);
+  font-weight: 800;
+  color: var(--text-main);
   letter-spacing: -0.5px;
+}
+
+.desktop-nav nav {
+  gap: 1.5rem !important;
 }
 
 .nav-link-custom {
   font-family: 'Outfit', sans-serif;
-  color: var(--text-main);
-  font-weight: 500;
-  padding: 8px 16px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 8px 12px;
   border-radius: var(--border-radius-pill);
   transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
+.nav-link-custom i {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+.nav-dropdown:hover .nav-link-custom i {
+  transform: rotate(180deg);
+}
+
 .nav-link-custom:hover, .nav-link-custom.active {
   color: var(--primary-color);
   background-color: var(--primary-light);
@@ -270,25 +297,27 @@ img {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 1rem;
 }
 
 .icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background-color: var(--bg-surface-alt);
-  color: var(--text-main);
+  color: var(--text-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 1.1rem;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 .icon-btn:hover {
   background-color: var(--primary-light);
   color: var(--primary-color);
+  transform: translateY(-2px);
 }
 
 /* Hamburger Menu */
@@ -543,6 +572,22 @@ img {
 .nav-dropdown-item:hover, .nav-dropdown-item.active {
   background-color: var(--primary-light);
   color: var(--primary-color);
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero-section {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
 }
 
 /* =========================================
