@@ -126,6 +126,7 @@ img {
 .bg-primary-light { background-color: var(--primary-light) !important; }
 .bg-secondary { background-color: var(--secondary-color) !important; }
 .bg-secondary-light { background-color: var(--secondary-light) !important; }
+.bg-accent { background-color: var(--accent-color) !important; }
 .bg-surface { background-color: var(--bg-surface) !important; }
 
 .section-padding {
